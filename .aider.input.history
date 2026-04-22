@@ -1,0 +1,105 @@
+
+# 2026-04-22 17:45:22.819919
++y
+
+# 2026-04-22 17:46:56.236194
++N
+
+# 2026-04-22 17:47:13.197268
++n
+
+# 2026-04-22 17:47:57.961157
++Menga FastAPI da ishlaydigan oddiy main.py faylini yaratib ber, u salom bersin
+
+# 2026-04-22 17:49:11.021185
++exit
+
+# 2026-04-22 17:50:29.099436
++N
+
+# 2026-04-22 17:50:36.880203
++Menga FastAPI da ishlaydigan oddiy main.py faylini yaratib ber, u salom bersin
+
+# 2026-04-22 17:52:37.703726
++yes
+
+# 2026-04-22 17:53:20.896092
++create main.py and return hello aidir 
+
+# 2026-04-22 17:54:50.043496
++n
+
+# 2026-04-22 17:54:55.124492
++create main.py and return hello aidir 
+
+# 2026-04-22 18:01:14.502638
++n
+
+# 2026-04-22 18:01:20.777952
++create main.py and return hello aidir 
+
+# 2026-04-22 18:02:21.187866
++n
+
+# 2026-04-22 18:02:24.597233
++create main.py and return hello aidir 
+
+# 2026-04-22 18:02:30.087457
++hello
+
+# 2026-04-22 18:02:55.983063
++n
+
+# 2026-04-22 18:02:58.566604
++hello
+
+# 2026-04-22 18:06:23.303191
++Menga FastAPI loyihasi uchun struktura yaratib ber. Hozircha ma'lumotlar bazasi kerak emas, ma'lumotlarni xotirada (in-memory list) saqlaymiz. OOP tamoyillaridan foydalanib Book va Author klasslarini yarat. Har bir kitobning ID-si, nomi, yili va muallifi bo'lsin. Shuningdek, LibraryManager degan klass yarat, u kitoblarni qo'shish, o'chirish va qidirish logikasini o'z ichiga olsin (Encapsulation uchun). Fayllar: models.py (klasslar uchun) va main.py (FastAPI routerlari uchun)."
+
+# 2026-04-22 18:06:35.542409
++y
+
+# 2026-04-22 18:07:05.899447
++Endi main.py faylida barcha CRUD endpointlarini yarat.
++
++    GET /books - hamma kitoblarni ko'rish.
++
++    POST /books - yangi kitob qo'shish.
++
++    PUT /books/{id} - kitob ma'lumotlarini yangilash.
++
++    DELETE /books/{id} - kitobni o'chirish.
++    Ma'lumotlarni validatsiya qilish uchun Pydantic modellaridan foydalan."
+
+# 2026-04-22 18:07:56.139465
++Loyihaga Member (Azo) klassini qo'sh. Kitoblar klassiga is_borrowed (ijaraga berilgan) statusini qo'sh. Shunday funksiya yozki, ma'lum bir a'zo kitobni ijaraga olganda, kitob statusi o'zgarsin va agar kitob band bo'lsa, xatolik qaytarsin. Bu mantiqni LibraryManager klassi ichida metod sifatida yoz (Abstraction)."
+
+# 2026-04-22 18:12:29.558087
++git remote add origin https://github.com/user1nonimous/pro_ai.git
+
+# 2026-04-22 18:12:34.492754
++y
+
+# 2026-04-22 18:12:41.145419
++n
+
+# 2026-04-22 18:13:40.172073
++gitignorega keraksiz filelarni qush va push qil 
+
+# 2026-04-22 18:13:54.895545
++y
+
+# 2026-04-22 18:14:34.465764
++git@github.com:user1nonimous/pro_ai.git bu manzilga push
+
+# 2026-04-22 18:14:51.012201
++push natijasi nima git status
+
+# 2026-04-22 18:38:47.620118
++githubda men codlarni kurmadim
+
+# 2026-04-22 18:39:12.526531
++can you write in uzbek
+
+# 2026-04-22 18:39:51.727308
++y
