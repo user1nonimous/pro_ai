@@ -17,6 +17,11 @@ class BookCreate(BaseModel):
     year: int
     author: AuthorCreate
 
+class BookUpdate(BaseModel):
+    title: str = None
+    year: int = None
+    author: AuthorCreate = None
+
 class BookResponse(BaseModel):
     id: int
     title: str
@@ -41,12 +46,27 @@ def read_book(book_id: int):
         raise HTTPException(status_code=404, detail="Book not found")
     return book
 
+@app.put("/books/{book_id}", response_model=BookResponse)
+def update_book(book_id: int, book_update: BookUpdate):
+    book = library_manager.get_book_by_id(book_id)
+    if book is None:
+        raise HTTPException(status_code=404, detail="Book not found")
+
+    if book_update.title is not None:
+        book.title = book_update.title
+    if book_update.year is not None:
+        book.year = book_update.year
+    if book_update.author is not None:
+        book.author = Author(id=book_update.author.id, name=book_update.author.name)
+
+    return book
+
+
 @app.delete("/books/{book_id}")
 def delete_book(book_id: int):
     library_manager.delete_book(book_id)
     return {"message": "Book deleted"}
 
 @app.get("/books/", response_model=List[BookResponse])
-def search_books(query: str = ""):
-    books = library_manager.search_books(query)
-    return books
+def list_books():
+    return library_manager.books
