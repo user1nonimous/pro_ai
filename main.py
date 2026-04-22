@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from typing import List
-from models import Author, Book, LibraryManager
+from models import Author, Book, LibraryManager, Member
 from pydantic import BaseModel
 
 app = FastAPI()
@@ -27,6 +27,14 @@ class BookResponse(BaseModel):
     title: str
     year: int
     author: Author
+    is_borrowed: bool
+
+class MemberCreate(BaseModel):
+    id: int
+    name: str
+
+class BorrowBookRequest(BaseModel):
+    member_id: int
 
 # Routes
 @app.post("/authors/", response_model=Author)
@@ -70,3 +78,12 @@ def delete_book(book_id: int):
 @app.get("/books/", response_model=List[BookResponse])
 def list_books():
     return library_manager.books
+
+@app.post("/books/{book_id}/borrow", response_model=BookResponse)
+def borrow_book(book_id: int, borrow_request: BorrowBookRequest):
+    member = Member(id=borrow_request.member_id, name="temp") # In real app, fetch member from DB
+    try:
+        book = library_manager.borrow_book(book_id, member)
+        return book
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))

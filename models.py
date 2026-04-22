@@ -4,11 +4,17 @@ class Author:
         self.name = name
 
 class Book:
-    def __init__(self, id: int, title: str, year: int, author: Author):
+    def __init__(self, id: int, title: str, year: int, author: Author, is_borrowed: bool = False):
         self.id = id
         self.title = title
         self.year = year
         self.author = author
+        self.is_borrowed = is_borrowed
+
+class Member:
+    def __init__(self, id: int, name: str):
+        self.id = id
+        self.name = name
 
 class LibraryManager:
     def __init__(self):
@@ -36,3 +42,12 @@ class LibraryManager:
             if query.lower() in book.title.lower() or query.lower() in book.author.name.lower():
                 results.append(book)
         return results
+
+    def borrow_book(self, book_id: int, member: Member):
+        book = self.get_book_by_id(book_id)
+        if not book:
+            raise ValueError("Book not found")
+        if book.is_borrowed:
+            raise ValueError("Book is already borrowed")
+        book.is_borrowed = True
+        return book
